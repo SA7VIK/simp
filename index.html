@@ -2,194 +2,257 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>For You</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#10302A" />
+    <title>A Garden For You</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Manrope:wght@300;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&family=Nanum+Pen+Script&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="flower" viewBox="0 0 40 40">
+          <g stroke="var(--ink)" stroke-width="1.6">
+            <ellipse cx="20" cy="9" rx="6.5" ry="8.5" />
+            <ellipse cx="20" cy="9" rx="6.5" ry="8.5" transform="rotate(72 20 20)" />
+            <ellipse cx="20" cy="9" rx="6.5" ry="8.5" transform="rotate(144 20 20)" />
+            <ellipse cx="20" cy="9" rx="6.5" ry="8.5" transform="rotate(216 20 20)" />
+            <ellipse cx="20" cy="9" rx="6.5" ry="8.5" transform="rotate(288 20 20)" />
+          </g>
+          <circle cx="20" cy="20" r="5.5" fill="var(--butter)" stroke="var(--ink)" stroke-width="1.6" />
+        </symbol>
+        <symbol id="heart" viewBox="0 0 32 30">
+          <path d="M16 28 C6 21 1 15 1 9 C1 4.5 4.5 1 9 1 C12 1 14.5 2.7 16 5.2 C17.5 2.7 20 1 23 1 C27.5 1 31 4.5 31 9 C31 15 26 21 16 28Z" />
+        </symbol>
+      </defs>
+    </svg>
+
     <main>
-      <section class="intro section">
-        <div class="intro-text">
-          <p class="type-line" aria-live="polite">Satvik is a Chicken</p>
-          <p class="subline type-line">Chicken's purpose is to make you smile</p>
+      <!-- 1. The garden -->
+      <section class="garden" id="hello" data-garden-section aria-labelledby="hero-title">
+        <canvas class="garden__canvas" data-garden aria-hidden="true"></canvas>
+        <div class="wrap garden__content">
+          <h1 class="garden__title" id="hero-title" data-hero-title>Hi, you.</h1>
+          <p class="garden__lede">I grew you a little garden. Tap anywhere on it and something blooms.</p>
+          <p class="garden__quest">
+            Seven butterflies are hiding on this page. Find all of them and a secret letter opens.
+          </p>
+          <p class="garden__days" data-days hidden></p>
         </div>
-        <div class="intro-visual" data-parallax="0.4">
-          <svg
-            class="chicken"
-            viewBox="0 0 200 200"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-label="Cute chicken"
-            role="img"
-          >
-            <!-- Body -->
-            <ellipse cx="100" cy="130" rx="65" ry="55" class="body" />
-            <!-- Head -->
-            <circle cx="100" cy="70" r="45" class="body" />
-            <!-- Comb -->
-            <ellipse cx="80" cy="30" rx="8" ry="12" class="comb" />
-            <ellipse cx="100" cy="26" rx="10" ry="14" class="comb" />
-            <ellipse cx="120" cy="30" rx="8" ry="12" class="comb" />
-            <!-- Big eyes -->
-            <ellipse cx="80" cy="65" rx="14" ry="16" class="eye-white" />
-            <ellipse cx="120" cy="65" rx="14" ry="16" class="eye-white" />
-            <circle cx="83" cy="67" r="8" class="eye-pupil" />
-            <circle cx="123" cy="67" r="8" class="eye-pupil" />
-            <circle cx="86" cy="63" r="3" class="eye-sparkle" />
-            <circle cx="126" cy="63" r="3" class="eye-sparkle" />
-            <!-- Rosy cheeks -->
-            <ellipse cx="55" cy="80" rx="12" ry="8" class="cheek" />
-            <ellipse cx="145" cy="80" rx="12" ry="8" class="cheek" />
-            <!-- Beak -->
-            <ellipse cx="100" cy="90" rx="10" ry="6" class="beak" />
-            <ellipse cx="100" cy="85" rx="6" ry="4" class="beak-top" />
-            <!-- Smile -->
-            <path d="M88 98 Q100 110, 112 98" class="smile" />
-            <!-- Wings -->
-            <ellipse cx="45" cy="130" rx="18" ry="30" class="wing" />
-            <ellipse cx="155" cy="130" rx="18" ry="30" class="wing" />
-            <!-- Feet -->
-            <path d="M75 180 L70 195 M75 180 L75 195 M75 180 L80 195" class="feet" />
-            <path d="M125 180 L120 195 M125 180 L125 195 M125 180 L130 195" class="feet" />
-          </svg>
-        </div>
-        <div class="scroll-hint">
-          <span class="scroll-hint__label sr-only">Scroll to continue</span>
-          <span class="scroll-hint__chevron"></span>
-          <span class="scroll-hint__chevron"></span>
+        <p class="garden__count" data-garden-count aria-live="polite"></p>
+        <button class="bfly" type="button" data-bfly="1" data-hint="One is resting in the garden at the very top." style="--x:88%;--y:16%;--r:14deg;--w1:var(--lilac);--w2:var(--petal)" aria-label="A hidden butterfly"></button>
+      </section>
+
+      <!-- 2. Daisy -->
+      <section class="scene scene--mist" id="reasons" aria-labelledby="daisy-title">
+        <div class="wrap split">
+          <div class="split__text">
+            <h2 class="scene__title" id="daisy-title">Loves me, loves me lots</h2>
+            <p class="scene__lede">
+              Pick the petals off this daisy. Every one is a reason I love you, and it always lands on the same answer.
+            </p>
+          </div>
+          <div class="split__play">
+            <div class="daisy-stage">
+              <button class="daisy" type="button" data-daisy aria-label="Pick a petal">
+                <svg viewBox="0 0 300 430" aria-hidden="true">
+                  <path d="M150 430 C146 360 158 290 150 210" fill="none" stroke="var(--leaf)" stroke-width="8" stroke-linecap="round" />
+                  <path d="M152 340 C186 300 230 300 248 318 C224 346 186 352 152 340Z" fill="var(--leaf)" stroke="var(--ink)" stroke-width="2.5" />
+                  <path d="M150 290 C118 252 74 250 56 266 C80 296 118 302 150 290Z" fill="var(--leaf-light)" stroke="var(--ink)" stroke-width="2.5" />
+                  <g data-petals transform="translate(150 150)"></g>
+                  <circle cx="150" cy="150" r="34" fill="var(--butter)" stroke="var(--ink)" stroke-width="3" />
+                  <g fill="var(--peach-deep)" opacity=".55">
+                    <circle cx="140" cy="140" r="3" /><circle cx="156" cy="136" r="3" /><circle cx="164" cy="152" r="3" />
+                    <circle cx="150" cy="164" r="3" /><circle cx="136" cy="158" r="3" /><circle cx="150" cy="150" r="3" />
+                  </g>
+                </svg>
+              </button>
+              <button class="bfly" type="button" data-bfly="2" data-hint="One is sitting on the daisy's leaf." style="--x:20%;--y:60%;--r:-18deg;--w1:var(--peach);--w2:var(--butter)" aria-label="A hidden butterfly"></button>
+            </div>
+            <div class="note" data-note aria-live="polite">
+              <p class="note__text" data-note-text>Pick a petal. Any petal.</p>
+              <p class="note__count" data-note-count>12 petals left</p>
+            </div>
+            <button class="btn btn--ghost" type="button" data-daisy-reset hidden>Grow a new daisy</button>
+          </div>
         </div>
       </section>
 
-      <section class="chapter section reveal">
-        <div class="content">
-          <p class="type-line">Chicken feels accepted, loved and unfiltered (veryy rare for chickens)</p>
-          <p class="type-line">Chicken can make sense of bollywood songs now and he pictures you AAAALLLLLLLLLL the time</p>
-          <div class="song-card">
-            <div class="song-info">
-              <p class="song-title">Saiyyan</p>
-              <button class="play-button" type="button" data-play>
-                Play
-              </button>
-              <audio data-audio preload="none">
-                <source src="assets/Saiyyan 7.mp3" type="audio/mpeg" />
-              </audio>
+      <!-- 3. Song -->
+      <section class="scene scene--lilac" id="song" aria-labelledby="song-title">
+        <div class="wrap split split--flip">
+          <div class="split__text">
+            <h2 class="scene__title" id="song-title">I wrote you a song</h2>
+            <p class="scene__lede">
+              It isn't on Spotify. It only exists here, for you. Press play, or tap the bars and write one back.
+            </p>
+            <button class="btn" type="button" data-melody aria-pressed="false">
+              <span class="btn__icon" aria-hidden="true"></span><span data-melody-label>Play your song</span>
+            </button>
+            <div class="our-song" data-our-song hidden>
+              <p class="our-song__intro">And the one that's actually ours:</p>
+              <div class="our-song__frame" data-our-song-frame></div>
+            </div>
+          </div>
+          <div class="split__play">
+            <div class="glock">
+              <div class="glock__bars" role="group" aria-label="Tap the bars to play notes" data-bars></div>
+              <p class="glock__hint">On a laptop, keys 1 to 8 play it too.</p>
+              <button class="bfly" type="button" data-bfly="3" data-hint="One landed on the glockenspiel." style="--x:94%;--y:4%;--r:22deg;--w1:var(--petal);--w2:var(--mist)" aria-label="A hidden butterfly"></button>
             </div>
           </div>
         </div>
-        <div class="chapter-visual">
-          <svg
-            class="chicken"
-            viewBox="0 0 230 200"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-label="Smiling chicken with bouquet"
-            role="img"
-          >
-            <!-- Body -->
-            <ellipse cx="100" cy="130" rx="65" ry="55" class="body" />
-            <!-- Head -->
-            <circle cx="100" cy="70" r="45" class="body" />
-            <!-- Comb -->
-            <ellipse cx="80" cy="30" rx="8" ry="12" class="comb" />
-            <ellipse cx="100" cy="26" rx="10" ry="14" class="comb" />
-            <ellipse cx="120" cy="30" rx="8" ry="12" class="comb" />
-            <!-- Big eyes - happy closed -->
-            <path d="M68 65 Q80 55, 92 65" class="happy-eye" />
-            <path d="M108 65 Q120 55, 132 65" class="happy-eye" />
-            <!-- Rosy cheeks -->
-            <ellipse cx="55" cy="80" rx="12" ry="8" class="cheek" />
-            <ellipse cx="145" cy="80" rx="12" ry="8" class="cheek" />
-            <!-- Beak -->
-            <ellipse cx="100" cy="90" rx="10" ry="6" class="beak" />
-            <ellipse cx="100" cy="85" rx="6" ry="4" class="beak-top" />
-            <!-- Smile -->
-            <path d="M85 100 Q100 115, 115 100" class="smile" />
-            <!-- Wings -->
-            <ellipse cx="45" cy="130" rx="18" ry="30" class="wing" />
-            <!-- Right wing holding bouquet -->
-            <ellipse cx="155" cy="135" rx="22" ry="28" class="wing" />
-            <!-- Bouquet -->
-            <g class="bouquet">
-              <path d="M170 160 L165 110" class="stem" />
-              <path d="M170 160 L180 105" class="stem" />
-              <path d="M170 160 L195 115" class="stem" />
-              <path d="M170 160 L205 130" class="stem" />
-              <circle cx="165" cy="100" r="18" class="flower f1" />
-              <circle cx="182" cy="95" r="16" class="flower f2" />
-              <circle cx="198" cy="105" r="14" class="flower f3" />
-              <circle cx="208" cy="122" r="12" class="flower f1" />
-              <circle cx="175" cy="115" r="10" class="flower f2" />
-            </g>
-            <!-- Feet -->
-            <path d="M75 180 L70 195 M75 180 L75 195 M75 180 L80 195" class="feet" />
-            <path d="M125 180 L120 195 M125 180 L125 195 M125 180 L130 195" class="feet" />
-          </svg>
-        </div>
-        <div class="scroll-hint">
-          <span class="scroll-hint__label sr-only">Scroll to continue</span>
-          <span class="scroll-hint__chevron"></span>
-          <span class="scroll-hint__chevron"></span>
+      </section>
+
+      <!-- 4. Questions -->
+      <section class="scene scene--blossom" id="questions" aria-labelledby="q-title">
+        <div class="wrap split">
+          <div class="split__text">
+            <h2 class="scene__title" id="q-title">Ask me something</h2>
+            <p class="scene__lede">Pick a deck and draw a card. We both answer, no skipping. Good for long calls and slow dinners.</p>
+            <div class="decks" role="group" aria-label="Question decks">
+              <button class="chip" type="button" data-deck="cute" aria-pressed="true">Cute</button>
+              <button class="chip" type="button" data-deck="deep" aria-pressed="false">Deep</button>
+              <button class="chip" type="button" data-deck="silly" aria-pressed="false">Silly</button>
+              <button class="chip" type="button" data-deck="someday" aria-pressed="false">Someday</button>
+            </div>
+          </div>
+          <div class="split__play">
+            <div class="deck-stage">
+              <span class="deck-card deck-card--back2" aria-hidden="true"></span>
+              <span class="deck-card deck-card--back1" aria-hidden="true"></span>
+              <button class="deck-card deck-card--front" type="button" data-card aria-describedby="card-help">
+                <svg class="deck-card__flower" aria-hidden="true"><use href="#flower" /></svg>
+                <span class="deck-card__q" data-card-q aria-live="polite"></span>
+                <span class="deck-card__foot"><span data-card-deck>Cute</span><span data-card-n>1 / 8</span></span>
+              </button>
+              <button class="bfly" type="button" data-bfly="4" data-hint="One is peeking out from behind the question cards." style="--x:4%;--y:8%;--r:-26deg;--w1:var(--butter);--w2:var(--petal)" aria-label="A hidden butterfly"></button>
+            </div>
+            <p class="deck-help" id="card-help">Tap the card for the next question.</p>
+          </div>
         </div>
       </section>
 
-      <section class="ocean section reveal">
-        <div class="content">
-          <p class="type-line">You are truly egg-straordinary.</p>
-          <p class="type-line">In a world full of 'fowl' play, you’re the most hen-uine person I know.</p>
-          <p class="type-line">Your style is truly im-peck-able.</p>
-          <p class="type-line">You’re the most genuine bird in the flock; no 'peck-pocrisy' here!</p>
-          <p class="type-line">Long story short, I can't just peck out a few reasons why I adore you. It’s a whole flock of feelings that I can’t even compre-hen-d!
-          </p>
-        </div>
-        <div class="ocean-visual">
-          <svg
-            class="chicken"
-            viewBox="0 0 200 200"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-label="Chicken with heart"
-            role="img"
-          >
-            <!-- Body -->
-            <ellipse cx="100" cy="130" rx="65" ry="55" class="body" />
-            <!-- Head -->
-            <circle cx="100" cy="70" r="45" class="body" />
-            <!-- Comb -->
-            <ellipse cx="80" cy="30" rx="8" ry="12" class="comb" />
-            <ellipse cx="100" cy="26" rx="10" ry="14" class="comb" />
-            <ellipse cx="120" cy="30" rx="8" ry="12" class="comb" />
-            <!-- Big eyes with love -->
-            <ellipse cx="80" cy="65" rx="14" ry="16" class="eye-white" />
-            <ellipse cx="120" cy="65" rx="14" ry="16" class="eye-white" />
-            <!-- Heart eyes -->
-            <path d="M74 67 C74 62, 80 60, 80 65 C80 60, 86 62, 86 67 L80 75 Z" class="heart-eye" />
-            <path d="M114 67 C114 62, 120 60, 120 65 C120 60, 126 62, 126 67 L120 75 Z" class="heart-eye" />
-            <!-- Rosy cheeks -->
-            <ellipse cx="55" cy="80" rx="12" ry="8" class="cheek" />
-            <ellipse cx="145" cy="80" rx="12" ry="8" class="cheek" />
-            <!-- Beak -->
-            <ellipse cx="100" cy="90" rx="10" ry="6" class="beak" />
-            <ellipse cx="100" cy="85" rx="6" ry="4" class="beak-top" />
-            <!-- Big smile -->
-            <path d="M82 100 Q100 120, 118 100" class="smile" />
-            <!-- Wings up celebrating -->
-            <ellipse cx="40" cy="110" rx="18" ry="30" transform="rotate(-20 40 110)" class="wing" />
-            <ellipse cx="160" cy="110" rx="18" ry="30" transform="rotate(20 160 110)" class="wing" />
-            <!-- Feet -->
-            <path d="M75 180 L70 195 M75 180 L75 195 M75 180 L80 195" class="feet" />
-            <path d="M125 180 L120 195 M125 180 L125 195 M125 180 L130 195" class="feet" />
-          </svg>
-        </div>
-        <div class="scroll-hint">
-          <span class="scroll-hint__label sr-only">Scroll to continue</span>
-          <span class="scroll-hint__chevron"></span>
-          <span class="scroll-hint__chevron"></span>
+      <!-- 5. Game -->
+      <section class="scene scene--night" id="game" aria-labelledby="game-title">
+        <div class="wrap split split--flip">
+          <div class="split__text">
+            <h2 class="scene__title" id="game-title">Catch what I feel</h2>
+            <p class="scene__lede">
+              Slide the basket left and right. Catch the falling petals, sunflowers are worth three, and dodge the red flags.
+              Twenty points wins.
+            </p>
+            <p class="game-note">On a laptop, the arrow keys work too.</p>
+          </div>
+          <div class="split__play">
+            <div class="arcade">
+              <canvas class="arcade__canvas" data-game tabindex="0" aria-label="Catch game. Drag or use arrow keys to move the basket."></canvas>
+              <div class="arcade__overlay" data-game-overlay>
+                <p class="arcade__title" data-game-title>Ready?</p>
+                <p class="arcade__msg" data-game-msg>Three red flags and it's over. (None of them are mine.)</p>
+                <button class="btn" type="button" data-game-start>Play</button>
+              </div>
+              <button class="bfly" type="button" data-bfly="5" data-hint="One is perched on top of the game." style="--x:90%;--y:-3%;--r:12deg;--w1:var(--mist);--w2:var(--lilac)" aria-label="A hidden butterfly"></button>
+            </div>
+          </div>
         </div>
       </section>
+
+      <!-- 6. Coupons -->
+      <section class="scene scene--butter" id="coupons" aria-labelledby="coupon-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="scene__title" id="coupon-title">Scratch, then redeem</h2>
+            <p class="scene__lede">Scratch with your finger. Every coupon is valid forever. To redeem, send me a screenshot.</p>
+          </div>
+          <div class="tickets" data-tickets>
+            <div class="ticket" data-ticket>
+              <div class="ticket__stub" aria-hidden="true"><svg><use href="#flower" /></svg></div>
+              <div class="ticket__prize">
+                <p class="ticket__text" data-ticket-text></p>
+                <canvas class="ticket__foil" aria-label="Scratch to reveal a coupon"></canvas>
+              </div>
+            </div>
+            <div class="ticket" data-ticket>
+              <div class="ticket__stub" aria-hidden="true"><svg><use href="#flower" /></svg></div>
+              <div class="ticket__prize">
+                <p class="ticket__text" data-ticket-text></p>
+                <canvas class="ticket__foil" aria-label="Scratch to reveal a coupon"></canvas>
+              </div>
+            </div>
+            <div class="ticket" data-ticket>
+              <div class="ticket__stub" aria-hidden="true"><svg><use href="#flower" /></svg></div>
+              <div class="ticket__prize">
+                <p class="ticket__text" data-ticket-text></p>
+                <canvas class="ticket__foil" aria-label="Scratch to reveal a coupon"></canvas>
+              </div>
+            </div>
+            <button class="bfly" type="button" data-bfly="6" data-hint="One is resting at the end of the coupons." style="--x:98%;--y:98%;--r:-14deg;--w1:var(--petal);--w2:var(--peach)" aria-label="A hidden butterfly"></button>
+          </div>
+          <div class="tickets__actions">
+            <button class="btn btn--dark" type="button" data-tickets-reset hidden>Print three new coupons</button>
+            <button class="btn btn--ghost" type="button" data-tickets-reveal>I can't scratch, just show me</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Letters -->
+      <section class="scene scene--blossom" id="letters" aria-labelledby="letters-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="scene__title" id="letters-title">Letters for later</h2>
+            <p class="scene__lede">For the days I'm not right next to you. Save some for later, or read them all now. I know you.</p>
+          </div>
+          <ul class="envelopes" data-envelopes></ul>
+          <button class="bfly bfly--inline" type="button" data-bfly="7" data-hint="One is hiding just under the letters." aria-label="A hidden butterfly" style="--w1:var(--lilac);--w2:var(--butter)"></button>
+        </div>
+        <button class="sprig" type="button" data-say style="--x:88%;--y:7%;--r:16deg;--c:var(--petal)" aria-label="A flower. Tap it."><svg aria-hidden="true"><use href="#flower" /></svg></button>
+      </section>
+
+      <!-- 8. Final question -->
+      <section class="scene scene--night final" id="final" data-final aria-labelledby="final-title">
+        <canvas class="garden__canvas" data-final-garden aria-hidden="true"></canvas>
+        <div class="wrap final__inner">
+          <h2 class="final__title" id="final-title" data-final-title>So, will you stay mine?</h2>
+          <p class="final__lede" data-final-lede>No pressure. A little pressure.</p>
+          <div class="final__arena" data-arena>
+            <button class="btn btn--petal btn--big" type="button" data-yes>Yes, always</button>
+            <button class="btn btn--outline" type="button" data-no>No</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Grown slowly, with a lot of love, by <span data-from-name>Satvik</span>.</p>
+      </footer>
     </main>
+
+    <button class="hud" type="button" data-hud>
+      <svg class="hud__bfly" viewBox="0 0 40 32" aria-hidden="true">
+        <path d="M20 16 C12 2 2 2 3 10 C4 16 12 17 20 16Z M20 16 C28 2 38 2 37 10 C36 16 28 17 20 16Z" fill="var(--lilac)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+        <path d="M20 16 C14 20 8 28 13 29 C17 30 19 22 20 16Z M20 16 C26 20 32 28 27 29 C23 30 21 22 20 16Z" fill="var(--petal)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+      <span data-hud-label><b>0</b> of 7 butterflies found</span>
+    </button>
+
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+    <div class="fx" data-fx aria-hidden="true"></div>
+
+    <dialog class="letter" data-letter>
+      <div class="letter__paper">
+        <p class="letter__to" data-letter-to></p>
+        <div class="letter__body" data-letter-body></div>
+        <p class="letter__sign" data-letter-sign></p>
+        <form method="dialog">
+          <button class="btn" type="submit" data-letter-close>Fold it back up</button>
+        </form>
+      </div>
+    </dialog>
 
     <script src="script.js"></script>
   </body>
