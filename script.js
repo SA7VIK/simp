@@ -2,18 +2,23 @@
    Make it yours: edit these lines.
    ========================================================= */
 const CONFIG = {
-  herName: "you", // her name or nickname, e.g. "Ananya" or "baby"
+  herName: "Yuvika", // her name or nickname
   fromName: "Satvik",
-  togetherSince: null, // the day you got together, e.g. "2024-02-14". Leave null to hide.
+  togetherSince: "2026-08-25", // the day you got together. Leave null to hide.
   // Optional: paste a Spotify track link for the song that's truly yours,
   // e.g. "https://open.spotify.com/track/xxxxxxxx". Leave empty to hide it.
-  ourSongSpotify: "",
+  ourSongSpotify: "https://open.spotify.com/track/6NJ8Z5GDoHe47R6gGX6sLq", // Karan Aujla, Admirin' You
 };
 
 /* =========================================================
    Words
    ========================================================= */
 const BLOOM_LINES = [
+  `Ram Ram, ${CONFIG.herName}. Bas yaad aa ri thi.`,
+  "Ke kar ri se? Mere baare mein soch ri se na?",
+  "Ghani sohni lag ri se aaj. Translation: very, very pretty.",
+  "Tu mhari se. Bas, baat khatam.",
+  "Ke haal se, meri jaan? Tell me everything.",
   "This one's for your laugh.",
   "Question: what's your favourite memory of us so far?",
   "Have you eaten today? Be honest.",
@@ -125,6 +130,8 @@ const COUPONS = [
   "A full photoshoot. I'll be your Instagram boyfriend.",
   "You get the last bite. Of everything. For a week.",
   "Fresh flowers, delivered by me",
+  "A long drive, Karan Aujla on loop, you pick the songs",
+  "Ghani saari jhappiyan. Unlimited.",
 ];
 
 const LETTERS = [
@@ -643,7 +650,8 @@ let planted = 0;
 
 // the opening moment: a row of flowers grows in
 [0.08, 0.2, 0.33, 0.47, 0.6, 0.72, 0.84, 0.94, 0.27, 0.66].forEach((rx, i) => {
-  heroGarden.plant(rx + rand(-0.02, 0.02), rand(0.66, 0.84), { delay: 500 + i * 170 });
+  const low = window.innerWidth < 700 ? 0.76 : 0.66;
+  heroGarden.plant(rx + rand(-0.02, 0.02), rand(low, low + 0.14), { delay: 500 + i * 170 });
 });
 
 let lastLine = null;
